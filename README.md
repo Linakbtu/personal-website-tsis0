@@ -40,10 +40,11 @@ No build step and no dependencies. Either:
 - Default language: Russian (`ru`). No browser-language auto-detection.
 - The chosen language is saved in `localStorage` (key `portfolio.language`) and restored on reload. `localStorage` is used **only** for this; the site sets no cookies and uses no trackers.
 - Switching updates all text, `aria-label`s, `<html lang>`, `<title>` and the meta description, and keeps the scroll position.
+- **Every `data-i18n` element ships its Russian default as static HTML** (graceful failure: the page is readable with JavaScript off). The `js/lang/*.js` files remain the source of truth; JS replaces the static content on load and on switch. List containers (`data-i18n-list`) and the project cards also carry static Russian markup that JS re-renders.
 - **Adding a new language = one new file + two one-line registrations:**
   1. create `js/lang/<code>.js` with the same keys as the existing files (copy `en.js` as a template);
-  2. add `<script src="js/lang/<code>.js"></script>` in `index.html` before `js/i18n.js`;
-  3. add a `<button class="lang-btn" data-lang="<code>">Label</button>` to the switcher in `index.html`.
+  2. add `<script src="js/lang/<code>.js" defer></script>` in `index.html` before `js/i18n.js`;
+  3. add a `<button class="lang-btn" data-lang="<code>" lang="<code>" aria-pressed="false">Label</button>` to the switcher in `index.html` (with the short-label spans used below 400px).
 
 ## Third-party assets and licenses
 

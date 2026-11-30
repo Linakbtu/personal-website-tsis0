@@ -73,6 +73,19 @@ body {
   top: 0;
 }
 
+/* visually hidden (for full labels on the language buttons) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ---------- Header ---------- */
 
 .site-header {
@@ -156,6 +169,29 @@ body {
   white-space: nowrap;
 }
 
+.lang-label-short {
+  display: none;
+}
+
+/* below 400px: switch to short language labels so the header fits 320px (NFR-01) */
+@media (max-width: 399.98px) {
+  .lang-label-full {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .lang-label-short {
+    display: inline;
+  }
+}
+
 .lang-btn:hover {
   color: var(--accent);
 }
@@ -202,6 +238,22 @@ body {
 
 @media (min-width: 768px) {
   .nav-toggle {
+    display: none;
+  }
+
+  .lang-label-full {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .lang-label-short {
     display: none;
   }
 

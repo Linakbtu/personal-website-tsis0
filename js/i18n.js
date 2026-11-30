@@ -5,11 +5,13 @@
   var DEFAULT_LANG = 'ru';
   var current = DEFAULT_LANG;
 
-  var LANGS = {
-    kk: window.LANG_KK,
-    ru: window.LANG_RU,
-    en: window.LANG_EN
-  };
+  var LANGS = {};
+
+  // build the language list only from files that actually loaded, so one
+  // missing js/lang/*.js degrades to two languages instead of breaking init
+  if (window.LANG_KK) { LANGS.kk = window.LANG_KK; }
+  if (window.LANG_RU) { LANGS.ru = window.LANG_RU; }
+  if (window.LANG_EN) { LANGS.en = window.LANG_EN; }
 
   window.LANGS = LANGS;
 
@@ -116,7 +118,7 @@
   });
 
   var stored = getStoredLang();
-  current = (stored && LANGS[stored]) ? stored : DEFAULT_LANG;
+  current = (stored && LANGS[stored]) ? stored : (LANGS[DEFAULT_LANG] ? DEFAULT_LANG : Object.keys(LANGS)[0]);
   apply(current); // also syncs aria-pressed/is-active on first load, in case the HTML default doesn't match a saved language
 
   window.I18N = {

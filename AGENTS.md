@@ -6,7 +6,7 @@ A static single-page portfolio: plain HTML5, CSS and vanilla JavaScript. No fram
 
 ## Conventions
 
-- **All visible text lives in `js/lang/kk.js`, `js/lang/ru.js`, `js/lang/en.js`.** The three files must always contain identical key structures. HTML elements reference text via `data-i18n` keys; lists via `data-i18n-list`.
+- **Every `data-i18n` element carries the Russian default as its static content** — so the page is readable with JavaScript disabled. `js/lang/kk.js`, `js/lang/ru.js`, `js/lang/en.js` remain the **source of truth for all languages**: on load and on every switch, JS replaces the static content from the language files. The three files must always contain identical key structures. List containers (`data-i18n-list`) and the project grid also ship their Russian items as static markup; JS re-renders them from the language data on switch.
 - Translations are inserted with **`textContent` only — never `innerHTML`** (XSS rule, NFR-05).
 - Default language is `ru`. First visit is always `ru`; there is no browser-language auto-detection. Language choice persists in `localStorage` key `portfolio.language`.
 - Course names stay in English in every language file.
@@ -22,7 +22,7 @@ A static single-page portfolio: plain HTML5, CSS and vanilla JavaScript. No fram
 - Never add analytics, trackers, cookies or third-party scripts (NFR-04).
 - Never put secrets, tokens or API keys in the code (NFR-05).
 - Never use Marvel, anime or other copyrighted images or logos.
-- Never hardcode user-visible strings in `index.html` or in JS logic — they belong in the language files.
+- Never add user-visible strings to `index.html` or JS logic that aren't in the language files, except the Russian default content of `data-i18n`/`data-i18n-list` elements and static project-card markup, which must always mirror `ru.js` exactly.
 - Never remove the skip link, focus styles, or `aria` attributes added for accessibility (NFR-03).
 - Never switch the site to `innerHTML`-based rendering or template literals injected as HTML.
 

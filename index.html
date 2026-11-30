@@ -10,9 +10,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <meta property="og:image" content="https://bolt.new/static/og_default.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Перейти к содержимому</a>
@@ -36,9 +33,9 @@
       </nav>
 
       <div class="lang-switch" role="group" aria-label="Выбор языка" data-i18n-aria="a11y.langSwitcher">
-        <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">Қазақша</button>
-        <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">Русский</button>
-        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">English</button>
+        <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false"><span class="lang-label-full">Қазақша</span><span class="lang-label-short" aria-hidden="true">ҚАЗ</span></button>
+        <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true"><span class="lang-label-full">Русский</span><span class="lang-label-short" aria-hidden="true">РУС</span></button>
+        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false"><span class="lang-label-full">English</span><span class="lang-label-short" aria-hidden="true">ENG</span></button>
       </div>
 
       <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Меню" data-i18n-aria="a11y.menu">
@@ -74,11 +71,34 @@
       <div class="container">
         <h2 data-i18n="courses.title">Курсы</h2>
         <h3 data-i18n="courses.completedTitle">Завершённые курсы</h3>
-        <ul class="course-list" data-i18n-list="courses.completed" data-list-type="course"></ul>
+        <ul class="course-list" data-i18n-list="courses.completed" data-list-type="course">
+          <li><span class="course-name">Programming Principles 1–2</span><span class="course-desc">основы программирования: переменные, условия, циклы, функции, работа с данными.</span></li>
+          <li><span class="course-name">Algorithms and Data Structures</span><span class="course-desc">сортировка и поиск, списки, деревья, графы, оценка сложности.</span></li>
+          <li><span class="course-name">Object-Oriented Programming and Design</span><span class="course-desc">классы, наследование, инкапсуляция, паттерны проектирования.</span></li>
+          <li><span class="course-name">Databases</span><span class="course-desc">проектирование реляционных баз данных, SQL, нормализация.</span></li>
+          <li><span class="course-name">Web Development</span><span class="course-desc">фронтенд и бэкенд веб-приложений; итоговый командный проект MoodFlix.</span></li>
+          <li><span class="course-name">IT Infrastructure and Computer Networks</span><span class="course-desc">устройство сетей, протоколы, серверная инфраструктура.</span></li>
+          <li><span class="course-name">Discrete Structures</span><span class="course-desc">логика, множества, комбинаторика, графы.</span></li>
+          <li><span class="course-name">Statistics</span><span class="course-desc">описательная статистика, вероятности, анализ данных.</span></li>
+          <li><span class="course-name">IT Audit (электив)</span><span class="course-desc">аудит информационных систем: контроль, риски, соответствие стандартам.</span></li>
+        </ul>
         <h3 data-i18n="courses.currentTitle">Сейчас изучаю (осень 2026)</h3>
-        <ul class="tags" data-i18n-list="courses.current" data-list-type="tag"></ul>
+        <ul class="tags" data-i18n-list="courses.current" data-list-type="tag">
+          <li class="tag">Software Engineering</li>
+          <li class="tag">Basics of Information Systems</li>
+          <li class="tag">Fundamentals of Business for Information Systems</li>
+          <li class="tag">Cyber Security Fundamentals</li>
+          <li class="tag">Introduction to Financial Mathematics</li>
+          <li class="tag">Volunteering Activity Services</li>
+        </ul>
         <h3 data-i18n="courses.nextTitle">Следующий семестр (весна 2027)</h3>
-        <ul class="tags" data-i18n-list="courses.next" data-list-type="tag"></ul>
+        <ul class="tags" data-i18n-list="courses.next" data-list-type="tag">
+          <li class="tag">Backend Framework (Spring)</li>
+          <li class="tag">Enterprise Architecture</li>
+          <li class="tag">Fundamentals of Risk Management</li>
+          <li class="tag">Introduction to Business Management</li>
+          <li class="tag">Field Projects for Information Systems</li>
+        </ul>
       </div>
     </section>
 
@@ -86,9 +106,15 @@
       <div class="container">
         <h2 data-i18n="skills.title">Навыки</h2>
         <h3 data-i18n="skills.languagesTitle">Языки программирования</h3>
-        <ul class="tags" data-i18n-list="skills.languages" data-list-type="tag"></ul>
+        <ul class="tags" data-i18n-list="skills.languages" data-list-type="tag">
+          <li class="tag">Python</li>
+          <li class="tag">C++</li>
+          <li class="tag">Java</li>
+        </ul>
         <h3 data-i18n="skills.frameworksTitle">Фреймворки</h3>
-        <ul class="tags" data-i18n-list="skills.frameworks" data-list-type="tag"></ul>
+        <ul class="tags" data-i18n-list="skills.frameworks" data-list-type="tag">
+          <li class="tag">Django</li>
+        </ul>
       </div>
     </section>
 
@@ -104,14 +130,51 @@
     <section id="achievements" class="section">
       <div class="container">
         <h2 data-i18n="achievements.title">Достижения и деятельность</h2>
-        <ul class="plain-list" data-i18n-list="achievements.items" data-list-type="plain"></ul>
+        <ul class="plain-list" data-i18n-list="achievements.items" data-list-type="plain">
+          <li>Окончила школу с аттестатом с отличием.</li>
+          <li>В школьные годы была волонтёром в Лиге волонтёров Алматы (так организация называлась в то время).</li>
+          <li>Участвовала в математических конкурсах.</li>
+          <li>В университете продолжаю волонтёрское направление: курс Volunteering Activity Services.</li>
+          <li>В университете участвую в командных проектах MoodFlix и AlmaPass.</li>
+        </ul>
       </div>
     </section>
 
     <section id="projects" class="section">
       <div class="container">
         <h2 data-i18n="projects.title">Проекты</h2>
-        <div class="project-grid" id="project-grid"></div>
+        <div class="project-grid" id="project-grid">
+          <article class="project-card">
+            <div class="project-head">
+              <h3 class="project-name">MoodFlix</h3>
+              <span class="badge badge--done">Завершён</span>
+            </div>
+            <p class="project-desc">Командный учебный проект по Web Development (3 человека). Веб-приложение подбирает фильмы под настроение пользователя; есть список просмотра, оценки, отзывы и профиль.</p>
+            <p class="project-role"><strong>Роль: </strong>Работали всей командой над всеми частями — фронтенд, бэкенд, дизайн, база данных, документация.</p>
+            <p class="project-stack-label">Стек</p>
+            <ul class="tags">
+              <li class="tag">Angular</li>
+              <li class="tag">Django REST Framework</li>
+              <li class="tag">JWT</li>
+            </ul>
+          </article>
+          <article class="project-card">
+            <div class="project-head">
+              <h3 class="project-name">AlmaPass</h3>
+              <span class="badge badge--wip">В разработке</span>
+            </div>
+            <p class="project-desc">Платформа событий Алматы: каталог мероприятий с фильтрами, чек-ин по QR-коду и NFT за посещение, уровни лояльности со скидками.</p>
+            <p class="project-role"><strong>Роль: </strong>Разрабатываем командой, я участвую во всех частях.</p>
+            <p class="project-stack-label">Стек</p>
+            <ul class="tags">
+              <li class="tag">Django</li>
+              <li class="tag">PostgreSQL</li>
+              <li class="tag">Angular</li>
+              <li class="tag">Solidity (Polygon testnet)</li>
+            </ul>
+            <a class="project-link" href="https://github.com/Noth1ngsnew/AlmaPass" target="_blank" rel="noopener noreferrer" aria-label="Открыть на GitHub — Открывается в новой вкладке">Открыть на GitHub</a>
+          </article>
+        </div>
       </div>
     </section>
 

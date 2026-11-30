@@ -38,7 +38,7 @@
     });
 
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
         closeMenu();
         toggle.focus();
       }
@@ -75,7 +75,7 @@
     });
   }
 
-  /* ---------- Contact email: mailto link assembled here (anti-spam) ---------- */
+  /* ---------- Contact email: mailto link kept in sync with the chosen language ---------- */
 
   function updateEmailLink() {
     var link = document.getElementById('email-link');
