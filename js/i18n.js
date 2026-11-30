@@ -117,7 +117,7 @@
 
   var stored = getStoredLang();
   current = (stored && LANGS[stored]) ? stored : DEFAULT_LANG;
-  apply(current);
+  apply(current); // also syncs aria-pressed/is-active on first load, in case the HTML default doesn't match a saved language
 
   window.I18N = {
     current: function () { return current; },

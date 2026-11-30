@@ -1,0 +1,9 @@
+# Force HTTPS (shared hosting can sit behind a proxy, so also check X-Forwarded-Proto)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on [NC]
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+</IfModule>
+
+ErrorDocument 404 /404.html
